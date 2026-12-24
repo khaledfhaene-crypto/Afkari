@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِداد | منصة المقالات الثقافية وتطوير الذات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --accent: #d97706;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --accent: #f59e0b;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+    }
+
+    /* Search & Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-banner {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      background: linear-gradient(135deg, var(--primary), #115e59);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      margin-bottom: 56px;
+      box-shadow: var(--shadow);
+    }
+
+    .newsletter h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+    }
+
+    .newsletter-form button:hover {
+      filter: brightness(1.08);
+    }
+
+    #subMessage {
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      width: min(740px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: left;
+      background: var(--bg);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .article-full-content p {
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">مِداد <span>| منصة المقالات</span></a>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="themeToggle" title="تبديل الوضع الليلي">🌙 الوضع الليلي</button>
+        <button class="btn btn-primary" id="openWriteModal">✍️ اكتب مقالاً</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>أفكار تصنع الفرق، وكلمات تبقى</h1>
+      <p>مساحة عربية للقراءة العميقة والكتابة الحرة؛ نستكشف فيها رحلة الإنسان من الكهف إلى عصر الذكاء الاصطناعي، ونشارك أدوات عملية لتطوير الذات.</p>
+    </section>
+
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن مقال أو كاتب..." />
+      </div>
+      <div class="categories" id="categoryFilters">
+        <button class="cat-btn active" data-cat="الكل">الكل</button>
+        <button class="cat-btn" data-cat="التطور البشري">التطور البشري</button>
+        <button class="cat-btn" data-cat="تطوير الذات">تطوير الذات</button>
+        <button class="cat-btn" data-cat="المعرفة والتقنية">المعرفة والتقنية</button>
+      </div>
+    </section>
+
+    <section class="articles-grid" id="articlesGrid"></section>
+
+    <section class="newsletter">
+      <h2>اشترك في نشرة مِداد الأسبوعية</h2>
+      <p>احصل على أحدث المقالات الفكرية وتجارب تطوير الذات مباشرة في بريدك الإلكتروني كل جمعة، بدون إزعاج.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="subscriberEmail" placeholder="أدخل بريدك الإلكتروني..." required />
+        <button type="submit">اشترك الآن</button>
+      </form>
+      <div id="subMessage"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 منصة مِداد للمقالات العربية — جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <!-- Read Article Modal -->
+  <div class="modal-backdrop" id="readModal">
+    <div class="modal">
+      <button class="close-btn" id="closeReadModal">&times;</button>
+      <div id="readModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Write Article Modal -->
+  <div class="modal-backdrop" id="writeModal">
+    <div class="modal">
+      <button class="close-btn" id="closeWriteModal">&times;</button>
+      <h2 style="margin-bottom: 18px;">✍️ نشر مقال جديد</h2>
+      <form id="writeArticleForm">
+        <div class="form-group">
+          <label for="artTitle">عنوان المقال</label>
+          <input type="text" id="artTitle" placeholder="مثال: كيف تبني عادة القراءة اليومية؟" required />
+        </div>
+        <div class="form-group">
+          <label for="artAuthor">اسم الكاتب</label>
+          <input type="text" id="artAuthor" placeholder="اسمك الكامل أو المستعار" required />
+        </div>
+        <div class="form-group">
+          <label for="artCategory">التصنيف</label>
+          <select id="artCategory">
+            <option value="تطوير الذات">تطوير الذات</option>
+            <option value="التطور البشري">التطور البشري</option>
+            <option value="المعرفة والتقنية">المعرفة والتقنية</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="artExcerpt">ملخص قصير</label>
+          <input type="text" id="artExcerpt" placeholder="سطر واحد يلخص فكرة المقال..." required />
+        </div>
+        <div class="form-group">
+          <label for="artBody">نص المقال</label>
+          <textarea id="artBody" placeholder="اكتب مقالك هنا... (يمكنك ترك سطر فارغ بين الفقرات)" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">نشر المقال الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultArticles = [
+      {
+        id: '1',
+        title: 'من الكهف إلى ناطحات السحاب: كيف غيّر العقل البشري وجه الأرض؟',
+        author: 'هيئة تحرير مِداد',
+        category: 'التطور البشري',
+        date: '2026-12-20',
+        readTime: '5 دقائق قراءة',
+        icon: '🔥',
+        gradient: 'linear-gradient(135deg, #b45309, #78350f)',
+        excerpt: 'رحلة الإنسان من إشعال النار الأولى داخل الكهوف المظلمة إلى بناء المدن الذكية واستكشاف الفضاء.',
+        content: [
+          'قبل مئات الآلاف من السنين، لم يكن الإنسان سوى كائن هش يحتمي بالكهوف من برد الليل وخطر المفترسات. لم تكن قوته في مخالبه أو سرعته، بل في عقله الفضولي وقدرته على التعاون وتبادل المعرفة.',
+          'كان اكتشاف النار نقطة التحول الأولى؛ إذ منحت الإنسان الدفء، وسمحت بطهي الطعام الذي زاد من الطاقة المتاحة للدماغ، كما جمعت الأفراد حول لهب واحد لتولد اللغة الأولى والقصص التي نقلت الخبرة من جيل إلى جيل.',
+          'مع الثورة الزراعية قبل نحو اثني عشر ألف عام، توقف الإنسان عن الترحال الدائم وبدأ في بناء القرى ثم المدن. ومع الفائض الغذائي ظهرت الحرف، والتجارة، والكتابة، ثم القوانين التي نظمت المجتمعات الكبرى.',
+          'اليوم، نقف على قمة هذه السلسلة الطويلة من التراكم المعرفي. من الرسم بالفحم على جدران الكهوف إلى كتابة الشيفرات البرمجية وبناء ناطحات السحاب، يبقى سرنا الأكبر واحداً: قدرتنا على التعلّم، والتعاون، وتخيّل ما لم يوجد بعد.'
+        ]
+      },
+      {
+        id: '2',
+        title: 'رحلة تطوير الذات: كيف تصنع نسخة أفضل منك بهدوء واستمرارية؟',
+        author: 'سارة المنصور',
+        category: 'تطوير الذات',
+        date: '2026-12-18',
+        readTime: '4 دقائق قراءة',
+        icon: '🌱',
+        gradient: 'linear-gradient(135deg, #0f766e, #115e59)',
+        excerpt: 'تطوير الذات لا يعني تغيير حياتك بين ليلة وضحاها، بل بناء وعي يومي وخطوات صغيرة قابلة للاستمرار.',
+        content: [
+          'يقع الكثيرون في فخ المثالية عند التفكير في تطوير الذات؛ فيضعون خططاً ضخمة تنتهي بالملل أو الإرهاق بعد أسبوع واحد. الحقيقة أن التغيير الحقيقي يحدث بهدوء عبر خطوات صغيرة متكررة.',
+          'ابدأ بالوعي الذاتي: خصص عشر دقائق في نهاية كل أسبوع لتسأل نفسك: ما الذي استنزف طاقتي؟ وما الذي جعلني أشعر بالإنجاز والرضا؟ هذه المراجعة البسيطة تكشف لك مسارك الحقيقي.',
+          'لا تحاول إصلاح كل شيء دفعة واحدة. اختر مهارة واحدة أو عادة واحدة فقط خلال هذا الشهر، والتزم بها بمرونة. فالقراءة لعشر صفحات يومياً، أو المشي لنصف ساعة، تصنع فارقاً هائلاً خلال عام كامل.',
+          'تذكّر دائماً أن تطوير الذات ليس سباقاً مع الآخرين، بل هو رحلة صادقة لتكون اليوم أكثر هدوءاً ووعياً واتزاناً مما كنت عليه بالأمس.'
+        ]
+      },
+      {
+        id: '3',
+        title: 'من ألواح الطين إلى الذكاء الاصطناعي: تطور أدوات المعرفة الإنسانية',
+        author: 'د. طارق العلي',
+        category: 'المعرفة والتقنية',
+        date: '2026-12-15',
+        readTime: '6 دقائق قراءة',
+        icon: '🧠',
+        gradient: 'linear-gradient(135deg, #1d4ed8, #1e3a8a)',
+        excerpt: 'كيف انتقلت البشرية من حفر الرموز على الطين والبردي إلى الحواسيب العملاقة والشبكات العصبية؟',
+        content: [
+          'كل قفزة حضارية كبرى كانت تبدأ بتطوير وسيلة جديدة لحفظ المعرفة ونقلها. فحين اخترع القدماء الكتابة على ألواح الطين وأوراق البردي، أصبح بإمكان الإنسان الاحتفاظ بأفكاره خارج ذاكرته الفانية.',
+          'بعد ذلك، جاءت الطباعة لتكسر احتكار المعرفة وتجعل الكتب في متناول الملايين، مما أشعل النهضة العلمية والصناعية التي شكّلت عالمنا الحديث.',
+          'ومع ظهور الإنترنت والهواتف الذكية، أصبحت مكتبة البشرية كلها في جيب كل إنسان. واليوم نعيش مرحلة الذكاء الاصطناعي، حيث لا نكتفي بتخزين المعلومات، بل نبتكر أدوات تساعدنا على تحليلها وتوليد أفكار جديدة منها.',
+          'ومهما تطورت الأداة، يبقى الإنسان هو صاحب البوصلة: هو من يطرح السؤال الصحيح، ويميز بين القيم والمعنى، ويوجّه التقنية لخدمة حياته.'
+        ]
+      },
+      {
+        id: '4',
+        title: 'قوة العادات الصغيرة: لماذا تنجح الخطوات البسيطة حيث تفشل الأهداف الكبرى؟',
+        author: 'عمر الخطيب',
+        category: 'تطوير الذات',
+        date: '2026-12-12',
+        readTime: '4 دقائق قراءة',
+        icon: '⚡',
+        gradient: 'linear-gradient(135deg, #6d28d9, #4c1d95)',
+        excerpt: 'دليل عملي لفهم كيف تتحول السلوكيات اليومية البسيطة إلى نتائج عظيمة بمرور الوقت.',
+        content: [
+          'غالباً ما نحتفي بالنتائج الكبيرة، ونغفل عن العادات الصغيرة غير المرئية التي صنعتها. العادة الصغيرة لا تحتاج إلى دافع خارق لتنفيذها، ولهذا تستمر حتى في الأيام الصعبة.',
+          'السر الأول هو "تقليل المقاومة": إذا أردت ممارسة الرياضة، جهّز حذاءك الرياضي منذ المساء. وإذا أردت القراءة، ضع الكتاب بجانب وسادتك بدلاً من هاتفك.',
+          'السر الثاني هو "الاستمرارية قبل الكثافة": قراءة صفحتين كل يوم أفضل بكثير من قراءة خمسين صفحة مرة واحدة في الشهر. العقل البشري يتشكل مما نفعله بانتظام لا مما نفعله نادراً.',
+          'ازرع عادة صغيرة اليوم، ولا تستهن بأثرها؛ فالأيام تمضي في كل الأحوال، والفرق الوحيد هو ما نبنيه فيها.'
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'midad_articles_v1';
+    const SUB_KEY = 'midad_subscribers_v1';
+
+    let articles = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultArticles;
+    let activeCategory = 'الكل';
+
+    const grid = document.getElementById('articlesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilters = document.getElementById('categoryFilters');
+    const readModal = document.getElementById('readModal');
+    const readModalContent = document.getElementById('readModalContent');
+    const writeModal = document.getElementById('writeModal');
+    const themeToggle = document.getElementById('themeToggle');
+
+    // Theme
+    if (localStorage.getItem('midad_theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeToggle.textContent = '☀️ الوضع النهاري';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+      localStorage.setItem('midad_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Render articles
+    function renderArticles() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = articles.filter(a => {
+        const matchCat = activeCategory === 'الكل' || a.category === activeCategory;
+        const matchText =
+          a.title.toLowerCase().includes(query) ||
+          a.author.toLowerCase().includes(query) ||
+          a.excerpt.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد مقالات مطابقة لبحثك حالياً. جرّب كلمة أخرى أو اكتب مقالاً جديداً!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="card">
+          <div class="card-banner" style="background: ${a.gradient || 'linear-gradient(135deg, #0f766e, #115e59)'};">
+            ${a.icon || '📝'}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="badge">${a.category}</span>
+              <span>${a.readTime}</span>
+            </div>
+            <h3>${a.title}</h3>
+            <p>${a.excerpt}</p>
+            <div class="card-footer">
+              <span>بقلم: ${a.author}</span>
+              <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;" onclick="openArticle('${a.id}')">اقرأ المقال</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Open Article Modal
+    window.openArticle = function(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      readModalContent.innerHTML = `
+        <span class="badge" style="display:inline-block; margin-bottom:10px;">${art.category}</span>
+        <h2 style="font-size:1.7rem; line-height:1.4; margin-bottom:10px;">${art.title}</h2>
+        <div style="color:var(--muted); font-size:0.9rem; margin-bottom:22px;">
+          بقلم: <strong>${art.author}</strong> • ${art.date} • ${art.readTime}
+        </div>
+        <div class="article-full-content">
+          ${art.content.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      `;
+      readModal.classList.add('open');
+    };
+
+    document.getElementById('closeReadModal').addEventListener('click', () => {
+      readModal.classList.remove('open');
+    });
+
+    readModal.addEventListener('click', e => {
+      if (e.target === readModal) readModal.classList.remove('open');
+    });
+
+    // Write Article Modal
+    document.getElementById('openWriteModal').addEventListener('click', () => {
+      writeModal.classList.add('open');
+    });
+
+    document.getElementById('closeWriteModal').addEventListener('click', () => {
+      writeModal.classList.remove('open');
+    });
+
+    writeModal.addEventListener('click', e => {
+      if (e.target === writeModal) writeModal.classList.remove('open');
+    });
+
+    document.getElementById('writeArticleForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('artTitle').value.trim();
+      const author = document.getElementById('artAuthor').value.trim();
+      const category = document.getElementById('artCategory').value;
+      const excerpt = document.getElementById('artExcerpt').value.trim();
+      const bodyRaw = document.getElementById('artBody').value.trim();
+
+      const paragraphs = bodyRaw.split(/\n+/).filter(p => p.trim().length > 0);
+      const gradients = [
+        'linear-gradient(135deg, #0f766e, #0d9488)',
+        'linear-gradient(135deg, #b45309, #d97706)',
+        'linear-gradient(135deg, #1d4ed8, #2563eb)',
+        'linear-gradient(135deg, #6d28d9, #7c3aed)'
+      ];
+
+      const newArticle = {
+        id: String(Date.now()),
+        title,
+        author,
+        category,
+        date: new Date().toISOString().split('T')[0],
+        readTime: Math.max(2, Math.ceil(bodyRaw.split(/\s+/).length / 120)) + ' دقائق قراءة',
+        icon: '✍️',
+        gradient: gradients[Math.floor(Math.random() * gradients.length)],
+        excerpt,
+        content: paragraphs
+      };
+
+      articles.unshift(newArticle);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+      renderArticles();
+      e.target.reset();
+      writeModal.classList.remove('open');
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    });
+
+    // Search & Categories
+    searchInput.addEventListener('input', renderArticles);
+
+    categoryFilters.addEventListener('click', e => {
+      if (!e.target.classList.contains('cat-btn')) return;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      activeCategory = e.target.dataset.cat;
+      renderArticles();
+    });
+
+    // Newsletter Subscription
+    const newsletterForm = document.getElementById('newsletterForm');
+    const subMessage = document.getElementById('subMessage');
+
+    newsletterForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('subscriberEmail').value.trim().toLowerCase();
+      const subs = JSON.parse(localStorage.getItem(SUB_KEY)) || [];
+
+      if (subs.includes(email)) {
+        subMessage.textContent = `أنت مشترك بالفعل بالبريد: ${email} ✅`;
+      } else {
+        subs.push(email);
+        localStorage.setItem(SUB_KEY, JSON.stringify(subs));
+        subMessage.textContent = `تم اشتراكك بنجاح! ستصلك أحدث مقالات مِداد على ${email} 🎉`;
+      }
+      newsletterForm.reset();
+    });
+
+    // Initial render
+    renderArticles();
+  </script>
+</body>
+</html>
